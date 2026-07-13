@@ -392,6 +392,7 @@ data WriterOptions = WriterOptions
   , writerSyntaxMap         :: SyntaxMap
   , writerPreferAscii       :: Bool           -- ^ Prefer ASCII representations of characters when possible
   , writerLinkImages        :: Bool           -- ^ Use links rather than embedding ODT images
+  , writerSeparateTables    :: Bool           -- ^ Add empty paragraphs between tables
   } deriving (Show, Data, Typeable, Generic)
 
 instance Default WriterOptions where
@@ -434,6 +435,7 @@ instance Default WriterOptions where
                       , writerSyntaxMap        = defaultSyntaxMap
                       , writerPreferAscii      = False
                       , writerLinkImages       = False
+                      , writerSeparateTables   = True
                       }
 
 instance HasSyntaxExtensions WriterOptions where
