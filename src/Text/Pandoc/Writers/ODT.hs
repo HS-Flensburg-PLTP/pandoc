@@ -389,7 +389,8 @@ transformPicMath _ _ (Math t math) = do
        Right exps -> do
          let conf = XL.useShortEmptyTags (const False) XL.defaultConfigPP
          let starMath =
-               writeStarMath dt exps <> "\n" <> starMathCommentFromTeX math
+              --  writeStarMath dt exps <>
+               "\n" <> starMathCommentFromTeX math
          let mathmlElement =
                addStarMathAnnotation starMath (writeMathML dt exps)
          let mathml = XL.ppcTopElement conf mathmlElement
